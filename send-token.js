@@ -338,6 +338,17 @@ async function sendERC20Token() {
     const recipient =
         Web3.utils.toChecksumAddress(recipientInput);
 
+const tokenAddress = tokenContract.options.address;
+
+if (
+    recipient.toLowerCase() ===
+    tokenAddress.toLowerCase()
+) {
+    throw new Error(
+        "Alamat penerima tidak boleh menggunakan alamat kontrak token. Masukkan alamat wallet penerima."
+    );
+}
+    
     if (recipient.toLowerCase() === account.toLowerCase()) {
         throw new Error("Alamat penerima sama dengan wallet pengirim.");
     }
