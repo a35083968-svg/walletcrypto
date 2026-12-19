@@ -336,22 +336,23 @@ async function sendERC20Token() {
     }
 
     const recipient =
-        Web3.utils.toChecksumAddress(recipientInput);
+    Web3.utils.toChecksumAddress(recipientInput);
 
+if (recipient.toLowerCase() === account.toLowerCase()) {
+    throw new Error("Alamat penerima sama dengan wallet pengirim.");
+}
+    
+
+// Cegah pengiriman token ke kontrak token itu sendiri.
 const tokenAddress = tokenContract.options.address;
 
 if (
-    recipient.toLowerCase() ===
-    tokenAddress.toLowerCase()
+    recipient.toLowerCase() === tokenAddress.toLowerCase()
 ) {
     throw new Error(
-        "Alamat penerima tidak boleh menggunakan alamat kontrak token. Masukkan alamat wallet penerima."
+        "Alamat penerima tidak boleh sama dengan alamat kontrak token. Masukkan alamat wallet penerima."
     );
 }
-    
-    if (recipient.toLowerCase() === account.toLowerCase()) {
-        throw new Error("Alamat penerima sama dengan wallet pengirim.");
-    }
 
     const amount = parseUnits(
         elements.amount.value,
